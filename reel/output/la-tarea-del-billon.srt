@@ -1,0 +1,155 @@
+1
+00:00:00,490 --> 00:00:03,109
+Mi primer negocio
+fue en el recreo.
+
+2
+00:00:03,109 --> 00:00:06,386
+A los nueve años aprendí
+a programar en BASIC
+
+3
+00:00:06,386 --> 00:00:08,505
+en un Commodore 64.
+
+4
+00:00:08,505 --> 00:00:10,745
+¿Qué me compraban
+mis compañeros?
+
+5
+00:00:10,745 --> 00:00:13,365
+La tarea de matemáticas
+resuelta.
+
+6
+00:00:13,365 --> 00:00:15,874
+Ninguno me pidió una demo.
+
+7
+00:00:16,214 --> 00:00:20,215
+Cuarenta años después,
+leo a Julien Bek, de Sequoia.
+
+8
+00:00:20,215 --> 00:00:23,091
+Dice que la próxima empresa
+de un billón de dólares
+
+9
+00:00:23,091 --> 00:00:26,690
+podría usar software para
+vender el trabajo terminado.
+
+10
+00:00:26,690 --> 00:00:27,956
+Y yo pensando…
+
+11
+00:00:27,956 --> 00:00:30,560
+cobré muy barato esa tarea.
+
+12
+00:00:30,700 --> 00:00:32,861
+Viernes, cinco de la tarde.
+
+13
+00:00:32,861 --> 00:00:35,432
+Su equipo mandó
+cuarenta cotizaciones.
+
+14
+00:00:35,432 --> 00:00:38,477
+La IA le sugiere
+un mensaje precioso.
+
+15
+00:00:38,477 --> 00:00:40,267
+¿Quién revisa las cuarenta?
+
+16
+00:00:40,267 --> 00:00:41,229
+Usted.
+
+17
+00:00:41,229 --> 00:00:43,394
+¿Quién llama al cliente?
+
+18
+00:00:43,394 --> 00:00:44,931
+También usted.
+
+19
+00:00:45,111 --> 00:00:48,669
+Según Sequoia, por cada dólar
+que se gasta en software,
+
+20
+00:00:48,669 --> 00:00:50,822
+se gastan seis en servicios.
+
+21
+00:00:50,822 --> 00:00:53,062
+Mire dónde están esos seis.
+
+22
+00:00:53,682 --> 00:00:55,310
+¿Cómo lo vendería yo?
+
+23
+00:00:55,310 --> 00:00:58,779
+Uno: escoja una tarea
+por la que ya pagan.
+
+24
+00:00:58,779 --> 00:01:02,566
+Dos: prometa algo que
+el cliente pueda comprobar.
+
+25
+00:01:02,566 --> 00:01:05,218
+«El viernes le entrego
+sus cuarenta cotizaciones
+
+26
+00:01:05,218 --> 00:01:07,014
+con el seguimiento hecho».
+
+27
+00:01:07,014 --> 00:01:11,364
+Tres: use la IA para revisar
+fechas y preparar mensajes.
+
+28
+00:01:11,364 --> 00:01:14,552
+Cuando el comprador diga
+«está muy caro»,
+
+29
+00:01:14,552 --> 00:01:16,283
+ahí entra usted.
+
+30
+00:01:16,423 --> 00:01:19,826
+Si usted tiene más de cuarenta,
+abra su WhatsApp.
+
+31
+00:01:19,826 --> 00:01:21,885
+Busque ese mensaje
+que empieza:
+
+32
+00:01:21,885 --> 00:01:24,416
+«Oiga, usted que
+sabe de esto…»
+
+33
+00:01:24,416 --> 00:01:26,804
+¿Qué le piden después
+de esos punticos?
+
+34
+00:01:26,804 --> 00:01:30,000
+Cuéntemelo en los comentarios.
+

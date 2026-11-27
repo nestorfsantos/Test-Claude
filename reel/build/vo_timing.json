@@ -1,0 +1,237 @@
+{
+ "sr": 48000,
+ "total": 88.51904166666668,
+ "lines": [
+  {
+   "id": "s1a",
+   "start": 0.55,
+   "end": 2.889,
+   "text": "Mi primer negocio\nfue en el recreo.",
+   "hl": "negocio"
+  },
+  {
+   "id": "s1b",
+   "start": 3.169,
+   "end": 6.35,
+   "text": "A los nueve años aprendí\na programar en BASIC",
+   "hl": "BASIC"
+  },
+  {
+   "id": "s1c",
+   "start": 6.446,
+   "end": 8.205,
+   "text": "en un Commodore 64.",
+   "hl": "Commodore 64"
+  },
+  {
+   "id": "s1d",
+   "start": 8.565,
+   "end": 10.525,
+   "text": "¿Qué me compraban\nmis compañeros?",
+   "hl": null
+  },
+  {
+   "id": "s1e",
+   "start": 10.805,
+   "end": 12.985,
+   "text": "La tarea de matemáticas\nresuelta.",
+   "hl": "resuelta"
+  },
+  {
+   "id": "s1f",
+   "start": 13.425,
+   "end": 15.274,
+   "text": "Ninguno me pidió una demo.",
+   "hl": "demo"
+  },
+  {
+   "id": "s2a",
+   "start": 16.274,
+   "end": 19.995,
+   "text": "Cuarenta años después,\nleo a Julien Bek, de Sequoia.",
+   "hl": "Sequoia"
+  },
+  {
+   "id": "s2b",
+   "start": 20.275,
+   "end": 23.111,
+   "text": "Dice que la próxima empresa\nde un billón de dólares",
+   "hl": "un billón de dólares"
+  },
+  {
+   "id": "s2c",
+   "start": 23.151,
+   "end": 26.31,
+   "text": "podría usar software para\nvender el trabajo terminado.",
+   "hl": "podría"
+  },
+  {
+   "id": "s2d",
+   "start": 26.75,
+   "end": 27.656,
+   "text": "Y yo pensando…",
+   "hl": null
+  },
+  {
+   "id": "s2e",
+   "start": 28.016,
+   "end": 29.96,
+   "text": "cobré muy barato esa tarea.",
+   "hl": "muy barato"
+  },
+  {
+   "id": "s3a",
+   "start": 30.76,
+   "end": 32.681,
+   "text": "Viernes, cinco de la tarde.",
+   "hl": "cinco de la tarde"
+  },
+  {
+   "id": "s3b",
+   "start": 32.921,
+   "end": 35.212,
+   "text": "Su equipo mandó\ncuarenta cotizaciones.",
+   "hl": "cuarenta"
+  },
+  {
+   "id": "s3c",
+   "start": 35.492,
+   "end": 38.177,
+   "text": "La IA le sugiere\nun mensaje precioso.",
+   "hl": "precioso"
+  },
+  {
+   "id": "s3d",
+   "start": 38.537,
+   "end": 40.127,
+   "text": "¿Quién revisa las cuarenta?",
+   "hl": null
+  },
+  {
+   "id": "s3e",
+   "start": 40.327,
+   "end": 40.809,
+   "text": "Usted.",
+   "hl": "Usted"
+  },
+  {
+   "id": "s3f",
+   "start": 41.289,
+   "end": 42.854,
+   "text": "¿Quién llama al cliente?",
+   "hl": null
+  },
+  {
+   "id": "s3g",
+   "start": 43.454,
+   "end": 44.331,
+   "text": "También usted.",
+   "hl": "usted"
+  },
+  {
+   "id": "s4a",
+   "start": 45.171,
+   "end": 48.649,
+   "text": "Según Sequoia, por cada dólar\nque se gasta en software,",
+   "hl": "cada dólar"
+  },
+  {
+   "id": "s4b",
+   "start": 48.729,
+   "end": 50.522,
+   "text": "se gastan seis en servicios.",
+   "hl": "seis"
+  },
+  {
+   "id": "s4c",
+   "start": 50.882,
+   "end": 52.462,
+   "text": "Mire dónde están esos seis.",
+   "hl": "esos seis"
+  },
+  {
+   "id": "s5a",
+   "start": 53.742,
+   "end": 55.05,
+   "text": "¿Cómo lo vendería yo?",
+   "hl": null
+  },
+  {
+   "id": "s5b",
+   "start": 55.37,
+   "end": 58.479,
+   "text": "Uno: escoja una tarea\npor la que ya pagan.",
+   "hl": "ya pagan"
+  },
+  {
+   "id": "s5c",
+   "start": 58.839,
+   "end": 62.386,
+   "text": "Dos: prometa algo que\nel cliente pueda comprobar.",
+   "hl": "comprobar"
+  },
+  {
+   "id": "s5d",
+   "start": 62.626,
+   "end": 66.714,
+   "text": "«El viernes le entrego\nsus cuarenta cotizaciones||con el seguimiento hecho».",
+   "hl": "seguimiento hecho"
+  },
+  {
+   "id": "s5e",
+   "start": 67.074,
+   "end": 71.144,
+   "text": "Tres: use la IA para revisar\nfechas y preparar mensajes.",
+   "hl": "la IA"
+  },
+  {
+   "id": "s5f",
+   "start": 71.424,
+   "end": 74.052,
+   "text": "Cuando el comprador diga\n«está muy caro»,",
+   "hl": "está muy caro"
+  },
+  {
+   "id": "s5g",
+   "start": 74.612,
+   "end": 75.683,
+   "text": "ahí entra usted.",
+   "hl": "usted"
+  },
+  {
+   "id": "s6a",
+   "start": 76.483,
+   "end": 79.646,
+   "text": "Si usted tiene más de cuarenta,\nabra su WhatsApp.",
+   "hl": "más de cuarenta"
+  },
+  {
+   "id": "s6b",
+   "start": 79.886,
+   "end": 81.849,
+   "text": "Busque ese mensaje\nque empieza:",
+   "hl": null
+  },
+  {
+   "id": "s6c",
+   "start": 81.945,
+   "end": 84.116,
+   "text": "«Oiga, usted que\nsabe de esto…»",
+   "hl": "usted que sabe"
+  },
+  {
+   "id": "s6d",
+   "start": 84.476,
+   "end": 86.624,
+   "text": "¿Qué le piden después\nde esos punticos?",
+   "hl": "punticos"
+  },
+  {
+   "id": "s6e",
+   "start": 86.864,
+   "end": 88.519,
+   "text": "Cuéntemelo en los comentarios.",
+   "hl": "comentarios"
+  }
+ ]
+}
