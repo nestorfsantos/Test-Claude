@@ -15,7 +15,7 @@ n, lab, st, _ = cv2.connectedComponentsWithStats(fg)
 k = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]); fg = (lab==k).astype(np.uint8)*255
 fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, np.ones((9,9),np.uint8))
 # fill holes
-ff = fg.copy(); m = np.zeros((h+2,w+2),np.uint8); cv2.floodFill(ff, m, (0,0), 255); fg = fg | cv2.bitwise_not(ff)
+ff = cv2.copyMakeBorder(fg,1,1,1,1,cv2.BORDER_CONSTANT,value=0); m = np.zeros((h+4,w+4),np.uint8); cv2.floodFill(ff, m, (0,0), 255); fg = fg | cv2.bitwise_not(ff[1:-1,1:-1])
 fg = cv2.GaussianBlur(fg, (3,3), 0)
 rgba = cv2.cvtColor(img, cv2.COLOR_BGR2BGRA); rgba[...,3] = fg
 cv2.imwrite(out, rgba)
