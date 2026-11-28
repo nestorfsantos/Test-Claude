@@ -190,8 +190,8 @@ def reel_C():
                     talk=[(2.1, 4.2), (4.6, 7.2)], shake_at=[(1.5, 1.8, 10)], music=0.45)
     c2.sfx_events = [(0.15, 'thunder', 0.9), (0.6, 'whoosh', 0.8), (1.55, 'impact', 0.9), (1.9, 'stamp', 0.6)]
     c4 = PuppetShot(3.6, 'garage', p31, pos=(640, 760), extras=[car_extra('park')],
-                    cards=[dict(t0=0.15, kind='bubble', text=['Y LOS CARROS', 'TODAVÍA NO VUELAN.'], pos=(500, 470), tail=(610, 790)),
-                           dict(t0=1.9, kind='bubble', text=['PERO ESO ES APARTE.'], pos=(560, 300), tail=(640, 780))],
+                    cards=[dict(t0=0.15, t1=1.85, kind='bubble', text=['Y LOS CARROS', 'TODAVÍA NO VUELAN.'], pos=(500, 470), tail=(610, 790)),
+                           dict(t0=1.9, kind='bubble', text=['PERO ESO ES APARTE.'], pos=(540, 470), tail=(630, 790))],
                     talk=[(0.15, 1.7), (1.9, 3.3)], music=0.45)
     def fade6(t):
         if t < 3.4: return 1.0

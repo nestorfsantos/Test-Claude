@@ -985,7 +985,7 @@ def render_reel(name, scenes, out_dir, bpm=112, notes=None, chord=None, stills=N
     p.stdin.close(); p.wait()
     os.makedirs(out_dir, exist_ok=True)
     out = out_dir + f'{name}.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', wav, '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-maxrate', '10M', '-bufsize', '20M',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', wav, '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-maxrate', '4.5M', '-bufsize', '9M',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     print(f'[{name}] OK {out}', flush=True)
     return out
