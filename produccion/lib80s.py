@@ -704,7 +704,7 @@ class Clip(Scene):
         if self.osd and self.look == 'vhs':
             d.text((80, 300), 'PLAY', font=font(VT, 100), fill=(255, 255, 255, 235), anchor='ls')
             d.polygon([(255, 228), (255, 290), (305, 259)], fill=(255, 255, 255, 235))
-            d.text((W - 80, 300), 'NOV.27 1987', font=font(VT, 80), fill=(255, 255, 255, 235), anchor='rs')
+            d.text((W - 80, 300), getattr(self, 'osd_date', 'NOV.27 1987'), font=font(VT, 80), fill=(255, 255, 255, 235), anchor='rs')
             d.text((80, 370), f'SP  0:00:{int(i / FPS) % 60:02d}', font=font(VT, 64), fill=(255, 255, 255, 200), anchor='ls')
         if self.label:
             y = 470 if self.osd else 380
