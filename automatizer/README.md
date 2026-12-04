@@ -9,3 +9,7 @@ Para regenerarlo: `SKIP_VO=1 src/build.sh`. Usa las fuentes y la librería de s�
 ## Versión musical (sin narración)
 `output/automatizer-musical.mp4`: 17 s, pista instrumental original a 120 BPM (bombo, bajo con bombeo, guitarra distorsionada, subidas e impactos en cada corte). Los textos están animados al ritmo, e incluye una secuencia de demanda: vacantes «Se busca Automatizer» y avisos en el teléfono.
 Para regenerarla: `src/build_v2.sh` (`src/render_v2.js` + `src/audio_v2.py`).
+
+## Versión Save the Cat (45 s, sin narración)
+`output/automatizer-save-the-cat.mp4`: la historia sigue los 15 beats de Blake Snyder comprimidos en 45 s, con género Golden Fleece y el tema «Nadie compra demos: compran trabajo terminado». La música sigue el arco emocional de la historia.
+Para regenerarla: `src/build_v3.sh`. Las escenas se editan en `src/v3_shots.js`; `src/render_v3.js` se genera solo. La música está en `src/audio_v3.py`.

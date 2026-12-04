@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "photos"; OUT.mkdir(parents=True, exist_ok=True)
 DARK, LIGHT = (27, 26, 24), (242, 234, 219)
 # foto: desplazamiento horizontal del recorte (−1 izquierda … 1 derecha)
-FOCUS = {"04": -0.45, "14": 0.05, "12": -0.1, "28": 0.0, "01": -0.05}
+FOCUS = {"23": 0.0, "09": 0.0, "25": 0.1, "18": 0.0, "04": -0.45, "14": 0.05, "12": -0.1, "28": 0.0, "01": -0.05}
 W, H = 1250, 2222
 for n, fx in FOCUS.items():
     im = Image.open(ROOT / "photos" / f"nestor-{n}.jpg").convert("L")
