@@ -10,9 +10,12 @@ B = ROOT / "build"
 SR = 48000
 DUR = 90.0
 N = int(SR * DUR)
-T = json.load(open(B / "cuts.json"))
-VT = json.load(open(B / "vo_timing.json"))
-LN = {l["id"]: l for l in VT["lines"]}
+try:
+    T = json.load(open(B / "cuts.json"))
+    VT = json.load(open(B / "vo_timing.json"))
+    LN = {l["id"]: l for l in VT["lines"]}
+except FileNotFoundError:  # importado como librería
+    T, VT, LN = {}, {"lines": []}, {}
 rng = np.random.default_rng(7)
 
 

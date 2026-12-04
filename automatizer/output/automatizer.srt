@@ -1,0 +1,26 @@
+1
+00:00:00,240 --> 00:00:01,884
+Hay una profesión nueva.
+
+2
+00:00:01,884 --> 00:00:04,107
+Se llama Automatizer.
+
+3
+00:00:04,107 --> 00:00:08,859
+Un técnico en IA que automatiza
+procesos comerciales y administrativos.
+
+4
+00:00:08,859 --> 00:00:12,122
+Cotizaciones, seguimiento, facturas…
+se hacen solos.
+
+5
+00:00:12,122 --> 00:00:13,970
+Y usted pone el criterio.
+
+6
+00:00:13,970 --> 00:00:17,000
+¿Quiere saber cómo empezar?
+Sígame.

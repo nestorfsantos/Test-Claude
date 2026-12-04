@@ -1,0 +1,48 @@
+{
+ "sr": 48000,
+ "total": 16.279666666666667,
+ "lines": [
+  {
+   "id": "a",
+   "start": 0.3,
+   "end": 1.764,
+   "text": "Hay una profesión nueva.",
+   "hl": "nueva"
+  },
+  {
+   "id": "b",
+   "start": 1.944,
+   "end": 3.817,
+   "text": "Se llama Automatizer.",
+   "hl": "Automatizer"
+  },
+  {
+   "id": "c",
+   "start": 4.167,
+   "end": 8.699,
+   "text": "Un técnico en IA que automatiza\nprocesos comerciales y administrativos.",
+   "hl": "automatiza"
+  },
+  {
+   "id": "d",
+   "start": 8.919,
+   "end": 11.982,
+   "text": "Cotizaciones, seguimiento, facturas…\nse hacen solos.",
+   "hl": "se hacen solos"
+  },
+  {
+   "id": "e",
+   "start": 12.182,
+   "end": 13.68,
+   "text": "Y usted pone el criterio.",
+   "hl": "el criterio"
+  },
+  {
+   "id": "f",
+   "start": 14.03,
+   "end": 16.28,
+   "text": "¿Quiere saber cómo empezar?\nSígame.",
+   "hl": "Sígame"
+  }
+ ]
+}
