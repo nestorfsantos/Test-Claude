@@ -58,19 +58,11 @@ def motion(move, live_f, hold_f):
     cx = "iw/2-(iw/zoom/2)"
     cy = "ih/2-(ih/zoom/2)"
     if move == "push":
-        z = f"1.0+0.24*{e}+0.05*{q}"
-        return z, cx, cy
+        return f"1.0+0.14*{e}+0.03*{q}", cx, cy
     if move == "pull":
-        z = f"1.34-0.22*{e}-0.04*{q}"
-        return z, cx, cy
-    if move == "panR":
-        z = f"1.28+0.03*{q}"
-        return z, f"(iw-iw/zoom)*(0.05+0.75*{e}+0.1*{q})", cy
-    if move == "panL":
-        z = f"1.28+0.03*{q}"
-        return z, f"(iw-iw/zoom)*(0.95-0.75*{e}-0.1*{q})", cy
+        return f"1.20-0.13*{e}-0.03*{q}", cx, cy
     if move == "tilt":
-        z = f"1.28+0.03*{q}"
+        z = f"1.18+0.02*{q}"
         return z, cx, f"(ih-ih/zoom)*(0.95-0.8*{e}-0.1*{q})"
     if move == "slow":
         return f"1.0+0.10*on/{live_f + hold_f}", cx, cy
@@ -85,8 +77,11 @@ def overlay_chain(base, overlays, total):
         inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total:.3f}", "-i", png]
         idx = k + 1
         fo = max(t0 + 0.3, t1 - 0.25)
-        filters.append(f"[{idx}:v]format=rgba,fade=in:st={t0:.3f}:d=0.3:alpha=1,"
-                       f"fade=out:st={fo:.3f}:d=0.25:alpha=1[o{k}]")
+        fin = f"fade=in:st={t0:.3f}:d=0.3:alpha=1," if t0 >= 0 else ""
+        fout = f"fade=out:st={fo:.3f}:d=0.25:alpha=1" if t1 < total - 0.01 else "null"
+        filters.append(f"[{idx}:v]format=rgba,{fin}{fout}[o{k}]")
+        if t0 < 0:
+            anim = "none"
         p = f"min(max((t-{t0:.3f})/0.45,0),1)"
         e = ease_out(p)
         if anim == "slideL":       # entra desde la izquierda
@@ -100,18 +95,33 @@ def overlay_chain(base, overlays, total):
     return inputs, filters, cur
 
 
-def render_segment(out, src, t_in, live, speed, hold, move, overlays, tail, src_len=None, blur=False):
+def render_segment(out, src, t_in, live, speed, hold, move, overlays, tail, crop=None, blur=False):
     total = live + hold + tail
     live_f, hold_f = int(round(live * FPS)), int(round((hold + tail) * FPS))
     take = live * speed
     vf = [f"trim=start={t_in:.3f}:duration={take:.3f}", f"setpts=(PTS-STARTPTS)/{speed:.4f}",
-          f"fps={FPS}",
-          f"scale={UP_W}:{UP_H}:force_original_aspect_ratio=increase:flags=lanczos",
-          f"crop={UP_W}:{UP_H}"]
-    # congela el último cuadro (y cubre fuentes que se queden cortas)
-    vf.append(f"tpad=stop_mode=clone:stop_duration={hold + tail + 1:.3f}")
-    z, x, y = motion(move, live_f, hold_f)
-    vf.append(f"zoompan=z='{z}':x='{x}':y='{y}':d=1:s={W}x{H}:fps={FPS}")
+          f"fps={FPS}"]
+    if crop:   # recorte de la interfaz del celular: [x, y, w, h]
+        vf.append("crop={2}:{3}:{0}:{1}".format(*crop))
+    pan = move in ("panL", "panR")
+    if pan:
+        # traveling real: ventana 4:5 que recorre todo el ancho del cuadro
+        p = f"min(t/{live:.3f},1)"
+        e = ease_out(p)
+        q = f"max(0,min((t-{live:.3f})/{max(hold + tail, 0.1):.3f},1))"
+        a, b = (0.08, 0.80) if move == "panR" else (0.92, -0.80)
+        dq = 0.07 if move == "panR" else -0.07
+        vf += [f"scale=-2:{H}:flags=lanczos",
+               f"tpad=stop_mode=clone:stop_duration={hold + tail + 1:.3f}",
+               f"crop={W}:{H}:x='(iw-{W})*({a}+{b}*{e}+{dq}*{q})':y=0"]
+    else:
+        vf += [f"scale={UP_W}:{UP_H}:force_original_aspect_ratio=increase:flags=lanczos",
+               f"crop={UP_W}:{UP_H}"]
+    if not pan:
+        # congela el último cuadro (y cubre fuentes que se queden cortas)
+        vf.append(f"tpad=stop_mode=clone:stop_duration={hold + tail + 1:.3f}")
+        z, x, y = motion(move, live_f, hold_f)
+        vf.append(f"zoompan=z='{z}':x='{x}':y='{y}':d=1:s={W}x{H}:fps={FPS}")
     if blur:
         vf.append("gblur=sigma=18")
     vf += ["setsar=1", f"trim=duration={total:.3f}"]
@@ -149,27 +159,33 @@ def main():
     td = cfg["transition"]
     segs = []   # (archivo, duración nominal, transición de entrada)
 
-    # 1) Intro aérea (Google 1) comprimida a 6 s
-    it = cfg["intro"]
-    a_src = src[it["src"]]
-    a_len = (it["out"] or probe_dur(a_src)) - it["in"]
-    dur = it["dur"]
-    speed = a_len / (dur + td)
-    f = os.path.join(work, "s00_intro.mp4")
-    print(f"· intro aérea x{speed:.1f}")
-    render_segment(f, a_src, it["in"], dur + td, speed, 0, "slow",
-                   [(f"{gfx}/intro_1.png", 0.4, 3.7, "up"),
-                    (f"{gfx}/intro_2.png", 0.7, 3.7, "up"),
-                    (f"{gfx}/intro_3.png", 1.1, 3.7, "up"),
-                    (f"{gfx}/pin.png", 3.9, dur + td, "up")], 0)
-    segs.append((f, dur, None))
+    # 1) Intro aérea (Google 1): tramos con recortes distintos para esquivar la interfaz
+    parts = cfg["intro"]
+    a_src = src["aerial"]
+    for j, it in enumerate(parts):
+        last = j == len(parts) - 1
+        dur = it["dur"]
+        speed = (it["out"] - it["in"]) / (dur + td)
+        f = os.path.join(work, f"s00_intro{j}.mp4")
+        print(f"· intro aérea {j + 1}: x{speed:.2f}")
+        ov = []
+        t_off = sum(p["dur"] for p in parts[:j])
+        for png, t0, t1, anim in [(f"{gfx}/intro_1.png", 0.3, 3.6, "up"),
+                                  (f"{gfx}/intro_2.png", 0.6, 3.6, "up"),
+                                  (f"{gfx}/intro_3.png", 1.0, 3.6, "up"),
+                                  (f"{gfx}/pin.png", 3.9, 99, "slideL")]:
+            a, b = t0 - t_off, min(t1 - t_off, dur + td)
+            if b > 0.35 and a < dur + td:
+                ov.append((png, max(a, 0.0) if a > 0 else -1.0, b, anim))
+        render_segment(f, a_src, it["in"], dur + td, speed, 0, "slow", ov, 0, crop=it["crop"])
+        segs.append((f, dur, None if j == 0 else "fade"))
 
     # 2) Fachada (Google 2)
     fa = cfg["facade"]
     f = os.path.join(work, "s01_fachada.mp4")
     print("· fachada")
-    render_segment(f, src[fa["src"]], fa["in"], fa["dur"] + td, 1.0, 0, fa["move"],
-                   [(f"{gfx}/price.png", 0.35, fa["dur"] + td, "slideL")], 0)
+    render_segment(f, src[fa["src"]], fa["in"], fa["dur"] + td, fa.get("speed", 1.0), 0, fa["move"],
+                   [(f"{gfx}/price.png", 0.35, fa["dur"] + td, "slideL")], 0, crop=fa.get("crop"))
     segs.append((f, fa["dur"], "zoomin"))
 
     # 3) Detalles: movimiento rápido + congelado con placa
@@ -179,7 +195,9 @@ def main():
     for i, d in enumerate(cfg["details"]):
         f = os.path.join(work, f"s{i + 2:02d}_detalle.mp4")
         print(f"· detalle {i + 1}: {d['title']}")
-        render_segment(f, src["house"], d["in"], live, d.get("speed", spd), dd - live, d["move"],
+        sp = d.get("speed", spd)
+        t_in = max(0.0, d["freeze"] - live * sp)   # el congelado cae en el cuadro elegido
+        render_segment(f, src["house"], t_in, live, sp, dd - live, d["move"],
                        [(f"{gfx}/label_{i:02d}.png", live + 0.05, dd + td, "slideL")], td)
         segs.append((f, dd, trans[i % len(trans)]))
 
@@ -192,7 +210,7 @@ def main():
                     (f"{gfx}/close_1.png", 0.25, cl + 1, "up"),
                     (f"{gfx}/close_2.png", 0.7, cl + 1, "up"),
                     (f"{gfx}/close_3.png", 1.1, cl + 1, "up"),
-                    (f"{gfx}/close_4.png", 1.5, cl + 1, "up")], 0, blur=True)
+                    (f"{gfx}/close_4.png", 1.5, cl + 1, "up")], 0, crop=fa.get("crop"), blur=True)
     segs.append((f, cl, "fade"))
 
     # 5) Unión con transiciones + etalonaje cálido + música
@@ -206,10 +224,10 @@ def main():
         filt.append(f"[{cur}][{k}:v]xfade=transition={segs[k][2]}:duration={td}:offset={t:.3f}[x{k}]")
         cur = f"x{k}"
     total = sum(s[1] for s in segs)
-    grade = ("eq=contrast=1.06:saturation=1.12:gamma=0.98,"
-             "colorbalance=rs=0.05:gs=0.01:bs=-0.06:rm=0.06:gm=0.01:bm=-0.05:rh=0.05:gh=0.02:bh=-0.05,"
-             "curves=r='0/0.03 0.5/0.53 1/1':g='0/0.02 0.5/0.5 1/0.98':b='0/0 0.5/0.46 1/0.92',"
-             "vignette=angle=PI/5,noise=alls=3:allf=t,"
+    grade = ("eq=contrast=1.05:saturation=1.06:gamma=1.06,"
+             "colorbalance=rs=0.03:bs=-0.04:rm=0.04:bm=-0.03:rh=0.02:bh=-0.03,"
+             "curves=r='0/0.02 0.5/0.53 1/1':g='0/0.01 0.5/0.51 1/0.99':b='0/0 0.5/0.48 1/0.95',"
+             "vignette=angle=PI/7,noise=alls=2:allf=t,"
              f"trim=duration={total:.3f},format=yuv420p")
     filt.append(f"[{cur}]{grade}[vout]")
     n = len(segs)

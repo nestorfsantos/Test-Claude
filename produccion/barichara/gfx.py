@@ -171,23 +171,28 @@ def centered_tracked_x(txt, f, tracking):
 
 
 def intro_pngs(out):
-    # capa 1: kicker
-    a = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    # capa 1: sombra cálida detrás del bloque de títulos + kicker
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = ((xx - W / 2) / 620) ** 2 + ((yy - 990) / 300) ** 2
+    sc = np.zeros((H, W, 4), np.uint8)
+    sc[..., 0], sc[..., 1], sc[..., 2] = 30, 16, 8
+    sc[..., 3] = np.clip(225 * np.exp(-r * 1.1), 0, 255).astype(np.uint8)
+    a = Image.fromarray(sc, "RGBA")
     f = SANS_SB(34)
     t = "CASA EN ARRIENDO"
     x = centered_tracked_x(t, f, 12)
-    shadow_text(a, (x, 470), t, f, GOLD, tracking=12)
-    ImageDraw.Draw(a).line([(W / 2 - 60, 530), (W / 2 + 60, 530)], fill=GOLD, width=3)
+    shadow_text(a, (x, 850), t, f, GOLD, tracking=12)
+    ImageDraw.Draw(a).line([(W / 2 - 60, 910), (W / 2 + 60, 910)], fill=GOLD, width=3)
     a.save(f"{out}/intro_1.png")
     # capa 2: Barichara
     b = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    shadow_text(b, (W / 2, 640), "Barichara", SERIF(150), CREAM, blur=16, anchor="mm")
+    shadow_text(b, (W / 2, 1020), "Barichara", SERIF(150), CREAM, blur=16, anchor="mm")
     b.save(f"{out}/intro_2.png")
     # capa 3: Santander
     c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     f = SANS_M(34)
     t = "SANTANDER  ·  COLOMBIA"
-    shadow_text(c, (centered_tracked_x(t, f, 8), 735), t, f, CREAM, tracking=8)
+    shadow_text(c, (centered_tracked_x(t, f, 8), 1115), t, f, CREAM, tracking=8)
     c.save(f"{out}/intro_3.png")
 
 
@@ -203,8 +208,9 @@ def pin_png(path, address):
     d.ellipse([cx - 44, cy - 104, cx + 44, cy - 16], fill=(214, 112, 52))
     d.polygon([(cx - 38, cy - 44), (cx + 38, cy - 44), (cx, cy + 76)], fill=(214, 112, 52))
     d.ellipse([cx - 17, cy - 77, cx + 17, cy - 43], fill=CREAM)
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))   # Google ya muestra el pin: solo la placa
     plaque, m = wood_plaque("UBICACIÓN", address, "Barichara, Santander", seed=3)
-    img.alpha_composite(plaque, ((W - plaque.width) // 2, cy + 110 - m))
+    img.alpha_composite(plaque, (72 - m, 930 - m))
     img.save(path)
 
 

@@ -1,29 +1,127 @@
 {
-  "address": "Carrera 6 No. 111",
-  "price": "$2.500.000",
-  "phones": ["3168882629", "3144341742"],
-  "sources": {
-    "aerial": "clips/Google 1.mp4",
-    "facade": "clips/Google 2.mp4",
-    "house": "clips/Barichara.mp4"
+ "address": "Carrera 6 # 1-11",
+ "price": "$2.500.000",
+ "phones": [
+  "3168882629",
+  "3144341742"
+ ],
+ "sources": {
+  "aerial": "clips/Google1.mp4",
+  "facade": "clips/Google2.mp4",
+  "house": "clips/Casa.mov"
+ },
+ "intro": [
+  {
+   "in": 3.2,
+   "out": 6.6,
+   "dur": 2.6,
+   "crop": [
+    310,
+    480,
+    712,
+    890
+   ]
   },
-  "intro":  {"src": "aerial", "in": 0, "out": null, "dur": 6.0},
-  "facade": {"src": "facade", "in": 0, "dur": 4.0, "move": "push"},
-  "details": [
-    {"kicker": "ESTILO",         "title": "Colonial Barichara",            "sub": "Arquitectura tradicional santandereana", "in": 2,   "move": "push"},
-    {"kicker": "CONCEPTO",       "title": "Casa abierta",                  "sub": "Estructura en maderas rollizas",          "in": 20,  "move": "panR"},
-    {"kicker": "AMPLITUD",       "title": "Techos altos",                  "sub": "Espacios frescos y luminosos",            "in": 38,  "move": "tilt"},
-    {"kicker": "HABITACIONES",   "title": "4 cuartos · 5 baños",           "sub": null,                                      "in": 56,  "move": "push"},
-    {"kicker": "COCINA",         "title": "Cocina integral amplia",        "sub": "Diseño moderno",                          "in": 74,  "move": "panL"},
-    {"kicker": "NATURALEZA",     "title": "Jardines interiores",           "sub": null,                                      "in": 92,  "move": "pull"},
-    {"kicker": "GARAJE",         "title": "Cubierto para 2 carros",        "sub": null,                                      "in": 110, "move": "panR"},
-    {"kicker": "AGUA",           "title": "Depósito subterráneo",          "sub": "15 días para familia de 6 · con bombas",  "in": 128, "move": "push"},
-    {"kicker": "AUTOMATIZACIÓN", "title": "Agua 100% automatizada",        "sub": "Sistema de bombeo al interior de la casa", "in": 146, "move": "panL"},
-    {"kicker": "ACABADOS",       "title": "Madera renovada",               "sub": "Totalmente lista para pasar",             "in": 164, "move": "push"}
-  ],
-  "detail_dur": 3.0,
-  "detail_live": 0.8,
-  "detail_speed": 1.6,
-  "closing_dur": 5.0,
-  "transition": 0.3
+  {
+   "in": 6.9,
+   "out": 11.6,
+   "dur": 3.4,
+   "crop": [
+    50,
+    600,
+    940,
+    1175
+   ]
+  }
+ ],
+ "facade": {
+  "src": "facade",
+  "in": 2.2,
+  "dur": 4.0,
+  "move": "push",
+  "speed": 1.3,
+  "crop": [
+   25,
+   360,
+   1120,
+   1400
+  ]
+ },
+ "details": [
+  {
+   "kicker": "ESTILO",
+   "title": "Colonial Barichara",
+   "sub": "Arquitectura tradicional santandereana",
+   "freeze": 5.6,
+   "move": "push"
+  },
+  {
+   "kicker": "CONCEPTO",
+   "title": "Casa abierta",
+   "sub": "Estructura en maderas rollizas",
+   "freeze": 196.9,
+   "move": "panR"
+  },
+  {
+   "kicker": "AMPLITUD",
+   "title": "Techos altos",
+   "sub": "Espacios frescos y luminosos",
+   "freeze": 26.7,
+   "move": "tilt"
+  },
+  {
+   "kicker": "NATURALEZA",
+   "title": "Jardines interiores",
+   "sub": null,
+   "freeze": 16.5,
+   "move": "pull"
+  },
+  {
+   "kicker": "COCINA",
+   "title": "Cocina integral amplia",
+   "sub": "Diseño moderno",
+   "freeze": 33.5,
+   "move": "panL"
+  },
+  {
+   "kicker": "HABITACIONES",
+   "title": "4 cuartos · 5 baños",
+   "sub": null,
+   "freeze": 93.5,
+   "move": "push"
+  },
+  {
+   "kicker": "AUTOMATIZACIÓN",
+   "title": "Agua 100% automatizada",
+   "sub": "Sistema de bombeo al interior de la casa",
+   "freeze": 113.5,
+   "move": "pull"
+  },
+  {
+   "kicker": "AGUA",
+   "title": "Depósito subterráneo",
+   "sub": "15 días para familia de 6 · con bombas",
+   "freeze": 167.9,
+   "move": "push"
+  },
+  {
+   "kicker": "ACABADOS",
+   "title": "Madera renovada",
+   "sub": "Totalmente lista para pasar",
+   "freeze": 19.9,
+   "move": "panL"
+  },
+  {
+   "kicker": "GARAJE",
+   "title": "Cubierto para 2 carros",
+   "sub": null,
+   "freeze": 1.3,
+   "move": "panR"
+  }
+ ],
+ "detail_dur": 3.0,
+ "detail_live": 0.8,
+ "detail_speed": 1.6,
+ "closing_dur": 5.0,
+ "transition": 0.3
 }
